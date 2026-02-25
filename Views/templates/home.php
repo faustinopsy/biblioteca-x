@@ -1,18 +1,3 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Scanner de Livros</title>
-    <!-- Google Fonts -->
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-    <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
-    <div id="app">
         <!-- HEADER (Home) -->
         <header id="main-header">
             <button class="icon-btn" style="opacity: 0; pointer-events: none;">
@@ -34,6 +19,28 @@
                 <h2>Escanear Livro</h2>
                 <p>Adicione um livro escaneando seu código de barras (ISBN) através de sua câmera.</p>
             </div>
+
+            <?php if (!empty($livros)): ?>
+                <h3 style="margin-top:30px; margin-bottom: 10px; font-size: 18px;">Livros Cadastrados:</h3>
+                <div style="display:flex; flex-direction: column; gap: 10px; max-height: 300px; overflow-y:auto; padding-bottom:20px;">
+                    <?php foreach($livros as $l): ?>
+                        <div style="background: white; border: 1px solid #e5e5ea; border-radius: 12px; padding: 12px; display:flex; gap: 12px; align-items: center;">
+                            <?php if(!empty($l['capa_url']) && $l['capa_url'] !== 'N/A'): ?>
+                                <img src="<?= htmlspecialchars($l['capa_url']) ?>" style="width: 50px; height: 70px; object-fit: cover; border-radius: 4px;">
+                            <?php else: ?>
+                                <div style="width: 50px; height: 70px; background: #eee; display:flex; align-items:center; justify-content:center; border-radius: 4px;">
+                                    <span class="material-symbols-outlined" style="color: #ccc;">book</span>
+                                </div>
+                            <?php endif; ?>
+                            <div>
+                                <h4 style="margin:0; font-size: 14px; font-weight: 600;"><?= htmlspecialchars($l['titulo']); ?></h4>
+                                <p style="margin:0; font-size: 12px; color: #8e8e93;"><?= htmlspecialchars($l['autor']); ?></p>
+                                <p style="margin:0; font-size: 10px; color: #aaa;">ISBN: <?= htmlspecialchars($l['isbn']); ?></p>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
         </div>
 
         <!-- VIEW 2: SCANNER -->
@@ -48,7 +55,7 @@
             <div id="interactive" class="viewport">
                 <!-- Quagga injeta o video e canvas aqui -->
             </div>
-
+            
             <div class="scanner-overlay">
                 <div class="overlay-text">APONTE PARA O CÓDIGO DE BARRAS</div>
             </div>
@@ -71,7 +78,7 @@
                 <h2>Livro Encontrado</h2>
             </div>
 
-            <form id="book-form" action="captura.php" method="POST" enctype="multipart/form-data">
+            <form id="book-form" action="/salvar" method="POST" enctype="multipart/form-data">
                 <div id="capa-preview-container">
                     <img id="capa-preview" src="" alt="Capa do livro">
                 </div>
@@ -106,12 +113,3 @@
                 <button type="submit" class="btn-submit">Salvar Livro</button>
             </form>
         </div>
-    </div>
-
-    <!-- Scripts -->
-    <script src="js/lib/quagga.min.js"></script>
-    <script src="js/compressor.js"></script>
-    <script type="module" src="js/app.js"></script>
-</body>
-
-</html>
